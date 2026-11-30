@@ -126,11 +126,11 @@ public class LearnerRecordServiceTest {
             assertEquals(2, rows.size());
 
             String[] header = rows.get(0);
-            assertEquals("userId", header[0]);
-            assertEquals("userEmail", header[1]);
+            assertEquals("email", header[0]);
+            assertEquals("uid", header[1]);
             assertEquals("courseId", header[2]);
             assertEquals("courseTitle", header[3]);
-            assertEquals("eventTimestamp", header[4]);
+            assertEquals("completionTimestamp", header[4]);
             assertEquals("organisationId", header[5]);
             assertEquals("organisationName", header[6]);
             assertEquals("professionId", header[7]);
@@ -139,8 +139,8 @@ public class LearnerRecordServiceTest {
             assertEquals("gradeName", header[10]);
 
             String[] dataRow = rows.get(1);
-            assertEquals("testUserId123", dataRow[0]);
-            assertEquals("learner@example.com", dataRow[1]);
+            assertEquals("learner@example.com", dataRow[0]);
+            assertEquals("testUserId123", dataRow[1]);
             assertEquals("course123", dataRow[2]);
             assertEquals("Sample Course", dataRow[3]);
             assertEquals("2024-05-10T14:30", dataRow[4]);
@@ -193,14 +193,14 @@ public class LearnerRecordServiceTest {
             assertEquals(2, rows.size());
 
             String[] header = rows.get(0);
-            assertEquals("userId", header[0]);
-            assertEquals("userEmail", header[1]);
+            assertEquals("email", header[0]);
+            assertEquals("uid", header[1]);
             assertEquals("courseId", header[2]);
             assertEquals("courseTitle", header[3]);
 
             String[] dataRow = rows.get(1);
-            assertEquals("testUserId456", dataRow[0]);
-            assertEquals("learner2@example.com", dataRow[1]);
+            assertEquals("learner2@example.com", dataRow[0]);
+            assertEquals("testUserId456", dataRow[1]);
             assertEquals("course456", dataRow[2]);
             assertEquals("Sample Course 2", dataRow[3]);
         }
@@ -231,11 +231,11 @@ public class LearnerRecordServiceTest {
             assertEquals(1, rows.size());
 
             String[] header = rows.get(0);
-            assertEquals("userId", header[0]);
-            assertEquals("userEmail", header[1]);
+            assertEquals("email", header[0]);
+            assertEquals("uid", header[1]);
             assertEquals("courseId", header[2]);
             assertEquals("courseTitle", header[3]);
-            assertEquals("eventTimestamp", header[4]);
+            assertEquals("completionTimestamp", header[4]);
             assertEquals("organisationId", header[5]);
             assertEquals("organisationName", header[6]);
             assertEquals("professionId", header[7]);
@@ -270,11 +270,11 @@ public class LearnerRecordServiceTest {
             assertEquals(1, rows.size());
 
             String[] header = rows.get(0);
-            assertEquals("userId", header[0]);
-            assertEquals("userEmail", header[1]);
+            assertEquals("email", header[0]);
+            assertEquals("uid", header[1]);
             assertEquals("courseId", header[2]);
             assertEquals("courseTitle", header[3]);
-            assertEquals("eventTimestamp", header[4]);
+            assertEquals("completionTimestamp", header[4]);
             assertEquals("organisationId", header[5]);
             assertEquals("organisationName", header[6]);
             assertEquals("professionId", header[7]);
@@ -308,11 +308,11 @@ public class LearnerRecordServiceTest {
             assertEquals(1, rows.size());
 
             String[] header = rows.get(0);
-            assertEquals("userId", header[0]);
-            assertEquals("userEmail", header[1]);
+            assertEquals("email", header[0]);
+            assertEquals("uid", header[1]);
             assertEquals("courseId", header[2]);
             assertEquals("courseTitle", header[3]);
-            assertEquals("eventTimestamp", header[4]);
+            assertEquals("completionTimestamp", header[4]);
             assertEquals("organisationId", header[5]);
             assertEquals("organisationName", header[6]);
             assertEquals("professionId", header[7]);
@@ -346,11 +346,11 @@ public class LearnerRecordServiceTest {
             assertEquals(1, rows.size());
 
             String[] header = rows.get(0);
-            assertEquals("userId", header[0]);
-            assertEquals("userEmail", header[1]);
+            assertEquals("email", header[0]);
+            assertEquals("uid", header[1]);
             assertEquals("courseId", header[2]);
             assertEquals("courseTitle", header[3]);
-            assertEquals("eventTimestamp", header[4]);
+            assertEquals("completionTimestamp", header[4]);
             assertEquals("organisationId", header[5]);
             assertEquals("organisationName", header[6]);
             assertEquals("professionId", header[7]);

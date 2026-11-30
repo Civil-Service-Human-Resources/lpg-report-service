@@ -53,11 +53,11 @@ public class LearnerRecordIntegrationTest extends IntegrationTestBase {
             assertEquals(4, rows.size());
 
             String[] header = rows.get(0);
-            assertEquals("userId", header[0]);
-            assertEquals("userEmail", header[1]);
+            assertEquals("email", header[0]);
+            assertEquals("uid", header[1]);
             assertEquals("courseId", header[2]);
             assertEquals("courseTitle", header[3]);
-            assertEquals("eventTimestamp", header[4]);
+            assertEquals("completionTimestamp", header[4]);
             assertEquals("organisationId", header[5]);
             assertEquals("organisationName", header[6]);
             assertEquals("professionId", header[7]);
@@ -66,7 +66,8 @@ public class LearnerRecordIntegrationTest extends IntegrationTestBase {
             assertEquals("gradeName", header[10]);
 
             for (int i = 1; i < rows.size(); i++) {
-                assertEquals("user1", rows.get(i)[0]);
+                assertEquals("email", rows.get(i)[0]);
+                assertEquals("user1", rows.get(i)[1]);
             }
         }
     }
@@ -95,11 +96,11 @@ public class LearnerRecordIntegrationTest extends IntegrationTestBase {
             assertEquals(5, rows.size());
 
             String[] header = rows.get(0);
-            assertEquals("userId", header[0]);
-            assertEquals("userEmail", header[1]);
+            assertEquals("email", header[0]);
+            assertEquals("uid", header[1]);
             assertEquals("courseId", header[2]);
             assertEquals("courseTitle", header[3]);
-            assertEquals("eventTimestamp", header[4]);
+            assertEquals("completionTimestamp", header[4]);
             assertEquals("organisationId", header[5]);
             assertEquals("organisationName", header[6]);
             assertEquals("professionId", header[7]);
@@ -108,7 +109,8 @@ public class LearnerRecordIntegrationTest extends IntegrationTestBase {
             assertEquals("gradeName", header[10]);
 
             for (int i = 1; i < rows.size(); i++) {
-                assertEquals("user2", rows.get(i)[0]);
+                assertEquals("email", rows.get(i)[0]);
+                assertEquals("user2", rows.get(i)[1]);
             }
         }
     }
@@ -138,11 +140,11 @@ public class LearnerRecordIntegrationTest extends IntegrationTestBase {
             assertEquals(1, rows.size());
 
             String[] header = rows.get(0);
-            assertEquals("userId", header[0]);
-            assertEquals("userEmail", header[1]);
+            assertEquals("email", header[0]);
+            assertEquals("uid", header[1]);
             assertEquals("courseId", header[2]);
             assertEquals("courseTitle", header[3]);
-            assertEquals("eventTimestamp", header[4]);
+            assertEquals("completionTimestamp", header[4]);
             assertEquals("organisationId", header[5]);
             assertEquals("organisationName", header[6]);
             assertEquals("professionId", header[7]);
@@ -176,11 +178,11 @@ public class LearnerRecordIntegrationTest extends IntegrationTestBase {
             assertEquals(1, rows.size());
 
             String[] header = rows.get(0);
-            assertEquals("userId", header[0]);
-            assertEquals("userEmail", header[1]);
+            assertEquals("email", header[0]);
+            assertEquals("uid", header[1]);
             assertEquals("courseId", header[2]);
             assertEquals("courseTitle", header[3]);
-            assertEquals("eventTimestamp", header[4]);
+            assertEquals("completionTimestamp", header[4]);
             assertEquals("organisationId", header[5]);
             assertEquals("organisationName", header[6]);
             assertEquals("professionId", header[7]);
