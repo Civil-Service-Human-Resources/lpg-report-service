@@ -1,5 +1,6 @@
 package uk.gov.cshr.report.service.reportRequests.export;
 
+import com.opencsv.bean.ColumnPositionMappingStrategy;
 import uk.gov.cshr.report.domain.report.CsvData;
 import uk.gov.cshr.report.domain.report.CustomColumnPositionStrategy;
 import uk.gov.cshr.report.domain.report.ReportableData;
@@ -15,10 +16,9 @@ public abstract class CsvRowFactory<T extends ReportableData> {
     }
 
     public CsvData<T> getCsvData(List<T> inputs, ICsvConfig config) {
-        CustomColumnPositionStrategy<T> strategy = new CustomColumnPositionStrategy<>();
+        ColumnPositionMappingStrategy<T> strategy = new CustomColumnPositionStrategy<>();
         strategy.setType(csvClass);
-        strategy.setColumnMapping(config.getFieldColumns());
-        strategy.setHeaders(config.getColumns());
+        strategy.setColumnMapping(config.getColumns());
         return new CsvData<>(strategy, inputs);
     }
 }
