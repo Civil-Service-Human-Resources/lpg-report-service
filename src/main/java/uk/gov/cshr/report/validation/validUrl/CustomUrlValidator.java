@@ -7,6 +7,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.net.MalformedURLException;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.util.List;
 
 @Component
@@ -30,8 +32,8 @@ public class CustomUrlValidator implements ConstraintValidator<CustomUrl, CharSe
         if (value != null && !value.isEmpty()) {
             java.net.URL url;
             try {
-                url = new java.net.URL(value.toString());
-            } catch (MalformedURLException e) {
+                url = new URI(value.toString()).toURL();
+            } catch (MalformedURLException | URISyntaxException | IllegalArgumentException e) {
                 return false;
             }
 

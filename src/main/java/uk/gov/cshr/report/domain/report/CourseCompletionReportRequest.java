@@ -1,7 +1,6 @@
 package uk.gov.cshr.report.domain.report;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import io.hypersistence.utils.hibernate.type.array.ListArrayType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
@@ -9,7 +8,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
-import org.hibernate.annotations.Type;
 import uk.gov.cshr.report.service.reportRequests.export.ExportCsvType;
 
 import java.time.LocalDateTime;
@@ -30,15 +28,12 @@ public class CourseCompletionReportRequest extends OrganisationalReportRequest i
     @Column(name = "to_date", nullable = false)
     private LocalDateTime toDate;
 
-    @Type(ListArrayType.class)
     @Column(name = "course_ids", nullable = false, columnDefinition = "text[]")
     private List<String> courseIds;
 
-    @Type(ListArrayType.class)
     @Column(name = "profession_ids", columnDefinition = "int[]")
     private List<Integer> professionIds;
 
-    @Type(ListArrayType.class)
     @Column(name = "grade_ids", columnDefinition = "int[]")
     private List<Integer> gradeIds;
 

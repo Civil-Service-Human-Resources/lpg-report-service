@@ -7,6 +7,7 @@ import com.azure.storage.blob.BlobServiceClient;
 import com.azure.storage.blob.BlobServiceClientBuilder;
 import com.azure.storage.blob.models.BlobContainerProperties;
 import com.azure.storage.blob.models.BlobItem;
+import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -36,6 +37,7 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Enumeration;
 import java.util.List;
@@ -44,6 +46,7 @@ import java.util.zip.ZipFile;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -61,6 +64,9 @@ public class CourseCompletionsReportRequestIntegrationTest extends IntegrationTe
 
     @Autowired
     private CourseCompletionReportRequestRepository courseCompletionReportRequestRepository;
+
+    @Autowired
+    private EntityManager entityManager;
 
     @Autowired
     private CourseCompletionReportRequestProcessorService courseCompletionReportRequestProcessorService;
@@ -108,6 +114,65 @@ public class CourseCompletionsReportRequestIntegrationTest extends IntegrationTe
             (report_request_id, requester_id, requester_email, requested_timestamp, completed_timestamp, status, from_date, to_date, course_ids, organisation_ids, requester_timezone, requester_full_name, url_slug, download_base_url, detailed_export)
             VALUES(1, 'userId', 'RequesterA@domain.com', '2024-07-08 09:15:27.352', NULL, 'REQUESTED', '2024-01-01 00:00:00.000', '2024-02-01 00:00:00.000', '{c1,c2}', '{1}', '+01:00', 'Requester A', 'slug', 'http://base.com', FALSE);
         """);
+    }
+
+    @Test
+    void persistsAndLoadsReportRequestArrays() {
+        LocalDateTime now = LocalDateTime.of(2024, 1, 1, 0, 0);
+        CourseCompletionReportRequest request = new CourseCompletionReportRequest(
+                "user", "user@example.com", now, ReportRequestStatus.REQUESTED, now, now,
+                List.of("course,one", "course-two"), List.of(1, 2), List.of(), null,
+                "+00:00", "User", "slug", "https://example.com", false);
+        Long id = courseCompletionReportRequestRepository.saveAndFlush(request).getReportRequestId();
+        entityManager.clear();
+
+        CourseCompletionReportRequest loaded = courseCompletionReportRequestRepository.findById(id).orElseThrow();
+        assertEquals(List.of("course,one", "course-two"), loaded.getCourseIds());
+        assertEquals(List.of(1, 2), loaded.getOrganisationIds());
+        assertEquals(List.of(), loaded.getProfessionIds());
+        assertNull(loaded.getGradeIds());
+
+        loaded.setGradeIds(List.of(3, 4));
+        loaded.setOrganisationIds(null);
+        courseCompletionReportRequestRepository.saveAndFlush(loaded);
+        entityManager.clear();
+        loaded = courseCompletionReportRequestRepository.findById(id).orElseThrow();
+        assertEquals(List.of(3, 4), loaded.getGradeIds());
+        assertNull(loaded.getOrganisationIds());
+    }
+
+    @Test
+    void loadsExistingSqlArraysAndPersistsInPlaceChanges() {
+        LocalDateTime now = LocalDateTime.of(2024, 1, 1, 0, 0);
+        CourseCompletionReportRequest request = new CourseCompletionReportRequest(
+                "user", "user@example.com", now, ReportRequestStatus.REQUESTED, now, now,
+                List.of("initial"), null, null, null,
+                "+00:00", "User", "slug", "https://example.com", false);
+        Long id = courseCompletionReportRequestRepository.saveAndFlush(request).getReportRequestId();
+        jdbcTemplate.update("UPDATE course_completion_report_requests SET course_ids = ARRAY[?, ?, ?]::text[], "
+                        + "organisation_ids = ARRAY[1, 2], profession_ids = ARRAY[3, 4], grade_ids = ARRAY[5, 6] "
+                        + "WHERE report_request_id = ?",
+                "course,one", "quote\"and\\slash", "日本語", id);
+        entityManager.clear();
+
+        CourseCompletionReportRequest loaded = courseCompletionReportRequestRepository.findById(id).orElseThrow();
+        assertEquals(List.of("course,one", "quote\"and\\slash", "日本語"), loaded.getCourseIds());
+        assertEquals(List.of(1, 2), loaded.getOrganisationIds());
+        assertEquals(List.of(3, 4), loaded.getProfessionIds());
+        assertEquals(List.of(5, 6), loaded.getGradeIds());
+
+        loaded.getCourseIds().add("new");
+        loaded.getOrganisationIds().remove(Integer.valueOf(1));
+        loaded.getProfessionIds().set(0, 7);
+        loaded.getGradeIds().clear();
+        courseCompletionReportRequestRepository.flush();
+        entityManager.clear();
+
+        loaded = courseCompletionReportRequestRepository.findById(id).orElseThrow();
+        assertEquals(List.of("course,one", "quote\"and\\slash", "日本語", "new"), loaded.getCourseIds());
+        assertEquals(List.of(2), loaded.getOrganisationIds());
+        assertEquals(List.of(7, 4), loaded.getProfessionIds());
+        assertEquals(List.of(), loaded.getGradeIds());
     }
 
     @Test
