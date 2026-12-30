@@ -1,7 +1,7 @@
 package uk.gov.cshr.report.service.messaging.registeredlearners;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import uk.gov.cshr.report.service.messaging.registeredlearners.models.RegisteredLearnerDataType;
 import uk.gov.cshr.report.service.messaging.registeredlearners.models.RegisteredLearnerOperation;
@@ -18,11 +18,11 @@ class RegisteredLearnerAccountActivationServiceTest {
     );
 
     private final RegisteredLearnerConverterService registeredLearnerConverterService = new RegisteredLearnerConverterService(
-            new ObjectMapper(), messageServices
+            tools.jackson.databind.json.JsonMapper.builder().build(), messageServices
     );
 
     @Test
-    public void testProcessMessage() throws JsonProcessingException {
+    public void testProcessMessage() throws JacksonException {
         String message = """
                 {
                     "messageId": "messageId",

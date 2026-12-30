@@ -1,6 +1,6 @@
 package uk.gov.cshr.report.service.messaging.registeredlearners;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;

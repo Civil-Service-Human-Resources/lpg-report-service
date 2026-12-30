@@ -1,7 +1,7 @@
 package uk.gov.cshr.report.service.messaging.registeredlearners;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import uk.gov.cshr.report.service.messaging.registeredlearners.models.RegisteredLearnerDataType;
@@ -27,7 +27,7 @@ public abstract class RegisteredLearnerMessageService<T> {
         return this.operation == operation && this.dataType == dataType;
     }
 
-    void process(String message) throws JsonProcessingException {
+    void process(String message) throws JacksonException {
         log.debug("Attempting to convert message {} to type {}", message, clazz);
         T convertedMessage = getObjectMapper().readValue(message, this.getClazz());
         processConvertedMessage(convertedMessage);

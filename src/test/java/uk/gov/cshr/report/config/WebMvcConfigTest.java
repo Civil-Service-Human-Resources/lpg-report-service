@@ -1,6 +1,6 @@
 package uk.gov.cshr.report.config;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
 import org.springframework.http.converter.HttpMessageConverter;
@@ -21,7 +21,7 @@ class WebMvcConfigTest {
         HttpMessageConverters.forServer().registerDefaults().build().forEach(defaults::add);
 
         HttpMessageConverters.ServerBuilder builder = HttpMessageConverters.forServer().registerDefaults();
-        new WebMvcConfig(new ObjectMapper()).configureMessageConverters(builder);
+        new WebMvcConfig(new JsonMapper()).configureMessageConverters(builder);
         List<HttpMessageConverter<?>> converters = new ArrayList<>();
         builder.build().forEach(converters::add);
 

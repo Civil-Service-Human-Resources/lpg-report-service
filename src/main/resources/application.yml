@@ -44,7 +44,7 @@ spring:
   web:
     error:
       whitelabel:
-        enabled=false:
+        enabled: false
     resources:
       add-mappings: false
   security:
@@ -84,7 +84,6 @@ oauth:
   checkTokenUrl: "${oauth.serviceUrl}${oauth.checkTokenEndpoint}"
   tokenEndpoint: ${OAUTH_TOKEN_ENDPOINT:/oauth2/token}
   tokenUrl: "${oauth.serviceUrl}${oauth.tokenEndpoint}"
-  identitiesListUrl: "${oauth.serviceUrl}/api/identities/map"
   identitiesMapForLearnersIdsUrl: "${oauth.serviceUrl}/api/identities/map-for-uids"
   identityMapMaxBatchSize: "${IDENTITIES_MAX_BATCH_SIZE:50}"
   jwtKey: ${jwt_key:TONterOunSTRUcIenscaDiSHoUrPanti}
@@ -94,14 +93,10 @@ oauth:
 
 learnerRecord:
   serviceUrl: ${LEARNER_RECORD_URL:http://localhost:9000}
-  summariesUrl: "${learnerRecord.serviceUrl}/summaries"
   eventsUrl: "${learnerRecord.serviceUrl}/events"
   bookingsUrl: "${learnerRecord.serviceUrl}/reporting/bookings"
-  moduleRecordsUrl: "${learnerRecord.serviceUrl}/reporting/module-records"
   moduleRecordsForLearnersUrl: "${learnerRecord.serviceUrl}/reporting/module-records-for-learners"
   moduleRecordsForCourseIdsUrl: "${learnerRecord.serviceUrl}/reporting/module-records-for-course-ids"
-  moduleRecordBatchSize: "${LEARNER_RECORD_BATCH_SIZE:100}"
-
 
 registryService:
   serviceUrl: ${REGISTRY_SERVICE_URL:http://localhost:9002}
@@ -115,9 +110,6 @@ learningCatalogue:
   modulesUrl: "${learningCatalogue.serviceUrl}/reporting/modules"
   modulesForCourseIdsUrl: "${learningCatalogue.serviceUrl}/reporting/modules-for-course-ids"
   modulesForCourseIdsBatchSize: "${LEARNING_CATALOGUE_BATCH_SIZE:50}"
-
-report:
-  backEndAPICallBatchSize: ${BACKEND_API_CALL_BATCH_SIZE:50}
 
 report-export:
   courseCompletions:
@@ -137,7 +129,6 @@ notification:
   sendEmailEndpointTemplate: "${notification.serviceUrl}/notifications/emails/{{TEMPLATE_NAME}}/send"
   successEmailTemplateName: ${REPORT_SUCCESS_EMAIL_NAME:REPORT_REQUEST_SUCCESS}
   failureEmailTemplateName: ${REPORT_FAILURE_EMAIL_NAME:REPORT_REQUEST_FAILURE}
-
 
 info:
   app:
