@@ -16,6 +16,8 @@
     <properties>
         <java.version>25</java.version>
         <spring-cloud-azure.version>7.6.0</spring-cloud-azure.version>
+        <spring-integration.version>7.2.1</spring-integration.version>
+        <spring-security.version>7.2.1</spring-security.version>
         <maven.compiler.release>25</maven.compiler.release>
         <tomcat.version>11.0.29</tomcat.version>
         <hibernate.version>7.4.17.Final</hibernate.version>

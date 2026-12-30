@@ -1,6 +1,5 @@
 package uk.gov.cshr.report.client.identity;
 
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.RequestEntity;
@@ -15,13 +14,9 @@ import java.util.Map;
 
 import static uk.gov.cshr.report.service.util.HttpUtils.batchList;
 
-@Slf4j
 @Component
 public class IdentitiesClient implements IIdentitiesClient{
-    private IHttpClient httpClient;
-
-    @Value("${oauth.identitiesListUrl}")
-    private String identityIdentitiesListEndpointUrl;
+    private final IHttpClient httpClient;
 
     @Value("${oauth.identityMapMaxBatchSize}")
     private Integer identityMapMaxBatchSize;
@@ -29,7 +24,7 @@ public class IdentitiesClient implements IIdentitiesClient{
     @Value("${oauth.identitiesMapForLearnersIdsUrl}")
     private String identitiesMapForLearnerUidsUrl;
 
-    private ParameterizedTypeReferenceFactory parameterizedTypeReferenceFactory;
+    private final ParameterizedTypeReferenceFactory parameterizedTypeReferenceFactory;
 
     public IdentitiesClient(
             @Qualifier("identitiesHttpClient") IHttpClient httpClient,

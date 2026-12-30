@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 import com.fasterxml.jackson.dataformat.csv.CsvMapper;
 import com.fasterxml.jackson.dataformat.csv.CsvSchema;
+import org.jspecify.annotations.NonNull;
 import org.springframework.http.HttpInputMessage;
 import org.springframework.http.HttpOutputMessage;
 import org.springframework.http.MediaType;
@@ -13,7 +14,7 @@ import uk.gov.cshr.report.exception.CsvUnmarshallingException;
 
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -24,22 +25,22 @@ class CsvConverter<T> extends AbstractHttpMessageConverter<T> {
         private final ObjectMapper objectMapper;
 
         CsvConverter(ObjectMapper objectMapper) {
-            super(new MediaType("application", "csv", Charset.forName("UTF-8")));
+            super(new MediaType("application", "csv", StandardCharsets.UTF_8));
             this.objectMapper = objectMapper;
         }
 
         @Override
-        protected boolean supports(Class<?> clazz) {
+        protected boolean supports(@NonNull Class<?> clazz) {
             return true;
         }
 
         @Override
-        protected T readInternal(Class<? extends T> clazz, HttpInputMessage inputMessage) {
+        protected T readInternal(@NonNull Class<? extends T> clazz, @NonNull HttpInputMessage inputMessage) {
             return null;
         }
 
         @Override
-        protected void writeInternal(T object, HttpOutputMessage outputMessage) {
+        protected void writeInternal(@NonNull T object, HttpOutputMessage outputMessage) {
             try {
                 ObjectWriter objectWriter = getCsvWriter(object);
                 try (PrintWriter outputWriter = new PrintWriter(outputMessage.getBody())) {

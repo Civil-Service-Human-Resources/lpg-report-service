@@ -31,7 +31,7 @@ public class SecurityConfig {
 
     @Bean
     @Order(1)
-    public SecurityFilterChain permittedChain(HttpSecurity httpSecurity) throws Exception {
+    public SecurityFilterChain permittedChain(HttpSecurity httpSecurity) {
         log.info("Building base filter chain");
         return httpSecurity.securityMatcher(actuatorBasePath + "/**")
                 .cors(AbstractHttpConfigurer::disable)
@@ -43,7 +43,7 @@ public class SecurityConfig {
 
     @Bean
     @Order(2)
-    public SecurityFilterChain basicAuthChain(HttpSecurity httpSecurity) throws Exception {
+    public SecurityFilterChain basicAuthChain(HttpSecurity httpSecurity) {
         log.info("Building basic auth filter chain");
         return httpSecurity.securityMatcher("/swagger-ui/**", "/v3/api-docs/**")
                 .cors(AbstractHttpConfigurer::disable)
@@ -56,7 +56,7 @@ public class SecurityConfig {
 
     @Bean
     @Order(3)
-    public SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception {
+    public SecurityFilterChain filterChain(HttpSecurity httpSecurity) {
         return httpSecurity.securityMatcher("/bookings/**", "/course-completions/**",
                         "/learner-record/**", "/modules/**", "/api/**", "/registered-learners/**")
                 .cors(AbstractHttpConfigurer::disable)

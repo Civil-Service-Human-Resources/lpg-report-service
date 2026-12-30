@@ -1,6 +1,5 @@
 package uk.gov.cshr.report.client.learnerRecord;
 
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.RequestEntity;
@@ -19,17 +18,13 @@ import java.util.List;
 
 import static uk.gov.cshr.report.service.util.HttpUtils.batchList;
 
-@Slf4j
 @Component
 public class LearnerRecordClient implements ILearnerRecordClient{
 
-    private IHttpClient httpClient;
+    private final IHttpClient httpClient;
 
     @Value("${learnerRecord.bookingsUrl}")
     private String learnerRecordBookingsEndpointUrl;
-
-    @Value("${learnerRecord.summariesUrl}")
-    private String learnerRecordSummariesUrl;
 
     @Value("${learnerRecord.eventsUrl}")
     private String learnerRecordEventsUrl;
@@ -43,7 +38,7 @@ public class LearnerRecordClient implements ILearnerRecordClient{
     @Value("${learnerRecord.moduleRecordsForCourseIdsUrl}")
     String moduleRecordsForCourseIdsUrl;
 
-    ParameterizedTypeReferenceFactory parameterizedTypeReferenceFactory;
+    private final ParameterizedTypeReferenceFactory parameterizedTypeReferenceFactory;
 
     public LearnerRecordClient(
             @Qualifier("learnerRecordHttpClient") IHttpClient httpClient,

@@ -1,6 +1,5 @@
 package uk.gov.cshr.report.client.civilServantRegistry;
 
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.RequestEntity;
@@ -16,7 +15,6 @@ import java.util.Map;
 
 import static uk.gov.cshr.report.service.util.HttpUtils.batchList;
 
-@Slf4j
 @Component
 public class CivilServantRegistryClient implements ICivilServantRegistryClient{
 
@@ -29,8 +27,8 @@ public class CivilServantRegistryClient implements ICivilServantRegistryClient{
     @Value("${registryService.maxUidsSize}")
     private Integer maxUidsSize;
 
-    private IHttpClient httpClient;
-    ParameterizedTypeReferenceFactory parameterizedTypeReferenceFactory;
+    private final IHttpClient httpClient;
+    private final ParameterizedTypeReferenceFactory parameterizedTypeReferenceFactory;
 
     public CivilServantRegistryClient(
             @Qualifier("civilServantRegistryHttpClient") IHttpClient httpClient,

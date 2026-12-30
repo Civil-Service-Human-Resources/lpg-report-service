@@ -11,7 +11,7 @@ import uk.gov.cshr.report.dto.MessageDto;
 @Slf4j
 @Component
 public class NotificationClient implements INotificationClient {
-    private IHttpClient httpClient;
+    private final IHttpClient httpClient;
 
     @Value("${notification.sendEmailEndpointTemplate}")
     private String sendEmailEndpointTemplate;
@@ -22,12 +22,12 @@ public class NotificationClient implements INotificationClient {
 
     @Override
     public void sendEmail(MessageDto messageDto) {
-        log.debug(String.format("Sending %s email to %s", messageDto.getTemplateName(), messageDto.getRecipient()));
+        log.debug("Sending {} email to {}", messageDto.getTemplateName(), messageDto.getRecipient());
         String emailEndpoint = sendEmailEndpointTemplate.replace("{{TEMPLATE_NAME}}", messageDto.getTemplateName());
         RequestEntity<MessageDto> request = RequestEntity
                 .post(emailEndpoint)
                 .body(messageDto);
         httpClient.executeRequest(request, Void.class);
-        log.debug(String.format("Email sent to %s", messageDto.getRecipient()));
+        log.debug("Email sent to {}", messageDto.getRecipient());
     }
 }

@@ -2,7 +2,6 @@ package uk.gov.cshr.report.controller;
 
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -22,7 +21,6 @@ import uk.gov.cshr.report.service.reportRequests.export.RegisteredLearnersReport
 
 import java.util.List;
 
-@Slf4j
 @Controller
 @RequestMapping("/registered-learners")
 public class RegisteredLearnersController {
