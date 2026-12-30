@@ -1,6 +1,5 @@
 package uk.gov.cshr.report.service;
 
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import uk.gov.cshr.report.client.identity.IIdentitiesClient;
 import uk.gov.cshr.report.domain.identity.Identity;
@@ -9,9 +8,8 @@ import java.util.Collection;
 import java.util.Map;
 
 @Service
-@Slf4j
 public class IdentitiesService {
-    private IIdentitiesClient identitiesClient;
+    private final IIdentitiesClient identitiesClient;
 
     public IdentitiesService(IIdentitiesClient identitiesClient){
         this.identitiesClient = identitiesClient;

@@ -61,7 +61,6 @@ public class UserAuthService implements IUserAuthService {
         if(authorities == null) {
             return new ArrayList<>();
         }
-        List<String> roles = authorities.stream().map(authority -> authority.getAuthority()).toList();
-        return roles;
+        return authorities.stream().map(GrantedAuthority::getAuthority).toList();
     }
 }

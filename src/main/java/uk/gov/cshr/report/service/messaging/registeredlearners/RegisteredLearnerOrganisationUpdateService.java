@@ -38,7 +38,7 @@ public class RegisteredLearnerOrganisationUpdateService extends
         log.debug("processConvertedMessage: message: {}", message);
         List<RegisteredLearnerOrganisationUpdate> data = message.getMetadata().getData();
         log.debug("processConvertedMessage: data: {}", data);
-        if(data != null && data.size() > 0) {
+        if(data != null && !data.isEmpty()) {
             LocalDateTime timestamp = message.getMessageTimestamp();
             log.info("processConvertedMessage: Updating learner's organisations for registeredLearnersOrganisation: {}, updatedTimestamp: {}",
                     data, timestamp);

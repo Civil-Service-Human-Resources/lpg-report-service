@@ -1,5 +1,6 @@
 package uk.gov.cshr.report.service.auth;
 
+import org.jspecify.annotations.NonNull;
 import org.springframework.http.HttpRequest;
 import org.springframework.http.client.ClientHttpRequestExecution;
 import org.springframework.http.client.ClientHttpRequestInterceptor;
@@ -18,7 +19,7 @@ public class RestTemplateOAuthInterceptor implements ClientHttpRequestIntercepto
     }
 
     @Override
-    public ClientHttpResponse intercept(HttpRequest request, byte[] body, ClientHttpRequestExecution execution) throws IOException {
+    public ClientHttpResponse intercept(HttpRequest request, byte @NonNull [] body, ClientHttpRequestExecution execution) throws IOException {
         String token = bearerTokenService.getBearerToken();
         request.getHeaders().setBearerAuth(token);
         return execution.execute(request, body);

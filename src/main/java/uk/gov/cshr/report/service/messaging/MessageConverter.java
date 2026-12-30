@@ -20,10 +20,10 @@ public class MessageConverter {
 
     public <T extends IMessageMetadata> Message<T> convert(String message, TypeReference<Message<T>> typeReference){
         try {
-            log.debug(String.format("Message received: '%s'", message));
+            log.debug("Message received: '{}'", message);
             return objectMapper.readValue(message, typeReference);
         } catch (JsonProcessingException e) {
-            log.error(String.format("Error converting message to object: %s", e));
+            log.error("Error converting message to object: {}", e.toString());
             throw new RuntimeException(e);
         }
     }

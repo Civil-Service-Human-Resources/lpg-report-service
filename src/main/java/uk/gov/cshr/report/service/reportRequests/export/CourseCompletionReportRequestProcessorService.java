@@ -1,6 +1,5 @@
 package uk.gov.cshr.report.service.reportRequests.export;
 
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import uk.gov.cshr.report.config.reports.CourseCompletionsReportConfig;
 import uk.gov.cshr.report.domain.CourseCompletionEvent;
@@ -13,7 +12,6 @@ import uk.gov.cshr.report.service.reportRequests.IReportRequestService;
 import uk.gov.cshr.report.service.util.IUtilService;
 
 @Service
-@Slf4j
 public class CourseCompletionReportRequestProcessorService extends ReportExportRepositoryService<CourseCompletionEvent, CourseCompletionsReportConfig, CourseCompletionReportRequest> {
 
     public CourseCompletionReportRequestProcessorService(IUtilService utilService,

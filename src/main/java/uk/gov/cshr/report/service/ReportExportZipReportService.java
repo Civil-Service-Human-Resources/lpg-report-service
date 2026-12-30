@@ -33,9 +33,9 @@ public class ReportExportZipReportService {
         String zipFileName = zipService.createZipFile(fileName, csvFileName);
 
         blobStorageService.uploadFile(blobContainer, zipFileName);
-        log.info(String.format("Deleting csv file '%s'", csvFileName));
+        log.info("Deleting csv file '{}'", csvFileName);
         Files.delete(Path.of(csvFileName));
-        log.info(String.format("Deleting zip file '%s'", zipFileName));
+        log.info("Deleting zip file '{}'", zipFileName);
         Files.delete(Path.of(zipFileName));
     }
 

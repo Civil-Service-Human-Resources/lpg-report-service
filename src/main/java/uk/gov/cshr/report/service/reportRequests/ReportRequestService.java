@@ -1,6 +1,5 @@
 package uk.gov.cshr.report.service.reportRequests;
 
-import lombok.extern.slf4j.Slf4j;
 import uk.gov.cshr.report.config.reports.ReportExportConfig;
 import uk.gov.cshr.report.controller.mappers.ReportParamsToRequestMapper;
 import uk.gov.cshr.report.controller.model.reportRequest.AddReportRequestResponse;
@@ -13,7 +12,6 @@ import uk.gov.cshr.report.repository.ReportRequestRepository;
 import java.util.List;
 import java.util.stream.Collectors;
 
-@Slf4j
 public class ReportRequestService<T extends IDownloadableReportRequest, R extends ReportRequestParams, C extends ReportExportConfig> {
     private final ReportRequestRepository<T> reportRequestRepository;
     private final C config;
