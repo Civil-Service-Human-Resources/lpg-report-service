@@ -1,9 +1,10 @@
-package uk.gov.cshr.report.config;
+package uk.gov.cshr.report.client.learningCatalogue;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import uk.gov.cshr.report.client.IHttpClient;
+import uk.gov.cshr.report.config.OAuthClientFactory;
 
 @Configuration
 public class LearningCatalogueClientConfig {

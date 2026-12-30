@@ -17,7 +17,7 @@ public class OAuthClientFactory {
         this.restClientBuilder = restClientBuilder;
     }
 
-    IHttpClient build(String baseUrl){
+    public IHttpClient build(String baseUrl){
         RestClient restClient = restClientBuilder.clone()
                 .baseUrl(baseUrl)
                 .requestInterceptor(restTemplateOAuthInterceptor)
