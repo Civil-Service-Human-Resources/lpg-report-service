@@ -1,6 +1,5 @@
 package uk.gov.cshr.report.service;
 
-import com.google.common.collect.ImmutableMap;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -82,12 +81,12 @@ public class ReportServiceTest {
         LocalDate to = LocalDate.parse("2018-01-31");
 
         when(learnerRecordService.getBookings(from, to)).thenReturn(Arrays.asList(booking1, booking2));
-        when(civilServantRegistryService.getCivilServantMapForLearnerIds(Set.of("learner1", "learner2"), 1)).thenReturn(ImmutableMap.of(
+        when(civilServantRegistryService.getCivilServantMapForLearnerIds(Set.of("learner1", "learner2"), 1)).thenReturn(Map.of(
                 "learner1", civilServant1,
                 "learner2", civilServant2
         ));
 
-        when(learningCatalogueService.getEventMap()).thenReturn(ImmutableMap.of("event1", event));
+        when(learningCatalogueService.getEventMap()).thenReturn(Map.of("event1", event));
 
         BookingReportRow reportRow = new BookingReportRow();
         when(reportRowFactory.createBookingReportRow(any(), any(), any(), any())).thenReturn(reportRow);
@@ -110,7 +109,7 @@ public class ReportServiceTest {
         civilServant2.setId("learner2");
         CivilServant civilServant3 = new CivilServant();
         civilServant3.setId("learner3");
-        ImmutableMap<String, CivilServant> civilServants = ImmutableMap.of(
+        Map<String, CivilServant> civilServants = Map.of(
                 "learner1", civilServant1,
                 "learner2", civilServant2,
                 "learner3", civilServant3
@@ -133,7 +132,7 @@ public class ReportServiceTest {
         moduleRecord3.setLearner("learner3");
         moduleRecord3.setCourseId("courseId3");
         List<ModuleRecord> moduleRecords = Arrays.asList(moduleRecord1, moduleRecord2, moduleRecord3);
-        when(learnerRecordService.getModuleRecordsForLearners(from, to, learners)).thenReturn(moduleRecords);
+        when(learnerRecordService.getModuleRecordsForLearners(from, to, new ArrayList<>(civilServants.keySet()))).thenReturn(moduleRecords);
 
         Identity identity1 = new Identity();
         identity1.setUid("learner1");
@@ -144,7 +143,7 @@ public class ReportServiceTest {
         Identity identity3 = new Identity();
         identity3.setUid("learner3");
         identity3.setUsername("learner3@example.com");
-        ImmutableMap<String, Identity> identities = ImmutableMap.of(
+        Map<String, Identity> identities = Map.of(
                 identity1.getUid(), identity1,
                 identity2.getUid(), identity2,
                 identity3.getUid(), identity3
@@ -166,7 +165,7 @@ public class ReportServiceTest {
         Course course3 = new Course();
         course3.setId("courseId3");
         module3.setCourse(course3);
-        ImmutableMap<String, Module> modules = ImmutableMap.of(
+        Map<String, Module> modules = Map.of(
                 "moduleId1", module1,
                 "moduleId2", module2,
                 "moduleId3", module3
