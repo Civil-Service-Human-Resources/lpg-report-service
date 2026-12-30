@@ -1,11 +1,11 @@
 package uk.gov.cshr.report.validation.validUrl;
 
+import jakarta.annotation.Nullable;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import javax.annotation.Nullable;
 import java.net.MalformedURLException;
 import java.util.List;
 

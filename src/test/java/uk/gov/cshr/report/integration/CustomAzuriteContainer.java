@@ -9,7 +9,9 @@ import java.util.List;
 public class CustomAzuriteContainer{
     public static GenericContainer<?> getInstance(){
         GenericContainer<?> azuriteContainer = new GenericContainer<>(DockerImageName.parse("mcr.microsoft.com/azure-storage/azurite:3.30.0"))
-                .withExposedPorts(10000, 10001, 10002);
+                .withExposedPorts(10000, 10001, 10002)
+                .withCommand("azurite", "-l", "/data", "--blobHost", "0.0.0.0", "--queueHost", "0.0.0.0",
+                        "--tableHost", "0.0.0.0", "--skipApiVersionCheck");
 
         List<String> portBindings = new ArrayList<>();
         portBindings.add("10000:10000");
