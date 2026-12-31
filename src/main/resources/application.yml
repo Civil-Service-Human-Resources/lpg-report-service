@@ -1,31 +1,49 @@
+info:
+  app:
+    name: ${APP_NAME:Report service API}
+    description: ${APP_DESCRIPTION:Provides reporting and management information data}
+    version: ${APP_VERSION:lpg-report-service-0.0.1-SNAPSHOT}
+    mvnw.version: ${MVN_WRAPPER_VERSION:Apache Maven 3.10.2}
+    spring-boot.version: ${SPRING_BOOT_VERSION:Spring Boot 4.2.0}
+
+management:
+  info:
+    java:
+      enabled: ${ACTUATOR_MANAGEMENT_INFO_JAVA_ENABLED:false}
+    env:
+      enabled: ${ACTUATOR_MANAGEMENT_INFO_ENV_ENABLED:false}
+  endpoints:
+    # Enable actuator endpoints: none, read-only, unrestricted
+    access:
+      default: ${ACTUATOR_MANAGEMENT_ENDPOINTS_ENABLED:none}
+    web:
+      base-path: ${ACTUATOR_MANAGEMENT_ENDPOINTS_WEB_BASE_PATH:/manage}
+      # Expose health and info endpoints only. To expose all the Actuator endpoints put *
+      exposure:
+        include: ${ACTUATOR_MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDED:health,info}
+  endpoint:
+    info:
+      access: read-only
+    health:
+      access: read-only
+      # Show Health details: never, always, when-authorized
+      show-details: ${ACTUATOR_MANAGEMENT_ENDPOINT_HEALTH_SHOW_DETAILS:never}
+
+server:
+  port: ${WEBSITES_PORT:9004}
+  servlet.application-display-name: ${info.app.name}
+
+logging:
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+  level:
+    root: ${ROOT_LOGGING_LEVEL:INFO}
+
 database:
   host: ${DATABASE_HOST:jdbc:postgresql://localhost:5432}
   name: ${DATABASE_NAME:reporting}
   use-ssl: ${DATABASE_USESSL:false}
-app:
-  messaging:
-    queues:
-      course-completions:
-        name: coursecompletions
-      registered-learners:
-        name: registeredlearners
-    activemq:
-      url: ${ACTIVEMQ_URL:tcp://localhost:61616}
-      username: ${ACTIVEMQ_USERNAME:artemis}
-      password: ${ACTIVEMQ_PASSWORD:artemis}
-  partition-manager:
-    - name: coursecompletions
-      enabled: ${COURSE_COMPLETIONS_PARTITION_ENABLED:true}
-      tableName: course_completion_events
-      indexColumns: course_id,organisation_id,profession_id,grade_id,event_timestamp
-      partitionLookaheadInDays: ${COURSE_COMPLETIONS_PARTITION_LOOKAHEAD_DAYS:7}
-      cronSchedule: ${COURSE_COMPLETIONS_PARTITION_CRON_SCHEDULE:0 0 0 * * *}
-      runOnStartup: ${COURSE_COMPLETIONS_PARTITION_RUN_ON_STARTUP:true}
-  validation:
-    url:
-      protocols: ${URL_VALIDATION_VALID_PROTOCOL:http,https}
-      host: ${URL_VALIDATION_VALID_HOST:}
-      port: ${URL_VALIDATION_VALID_PORT:}
+
 spring:
   datasource:
     username: ${DATASOURCE_USERNAME:root}
@@ -67,14 +85,31 @@ spring:
       key-prefix: ${REDIS_KEY_PREFIX:report_service_}
       use-key-prefix: ${REDIS_USE_KEY_PREFIX:true}
       time-to-live: ${REDIS_CACHE_DEFAULT_TTL:3600000}
-server:
-  port: ${WEBSITES_PORT:9004}
-  servlet.application-display-name: ${info.app.name}
-logging:
-  pattern:
-    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
-  level:
-    root: ${ROOT_LOGGING_LEVEL:INFO}
+
+app:
+  messaging:
+    queues:
+      course-completions:
+        name: coursecompletions
+      registered-learners:
+        name: registeredlearners
+    activemq:
+      url: ${ACTIVEMQ_URL:tcp://localhost:61616}
+      username: ${ACTIVEMQ_USERNAME:artemis}
+      password: ${ACTIVEMQ_PASSWORD:artemis}
+  partition-manager:
+    - name: coursecompletions
+      enabled: ${COURSE_COMPLETIONS_PARTITION_ENABLED:true}
+      tableName: course_completion_events
+      indexColumns: course_id,organisation_id,profession_id,grade_id,event_timestamp
+      partitionLookaheadInDays: ${COURSE_COMPLETIONS_PARTITION_LOOKAHEAD_DAYS:7}
+      cronSchedule: ${COURSE_COMPLETIONS_PARTITION_CRON_SCHEDULE:0 0 0 * * *}
+      runOnStartup: ${COURSE_COMPLETIONS_PARTITION_RUN_ON_STARTUP:true}
+  validation:
+    url:
+      protocols: ${URL_VALIDATION_VALID_PROTOCOL:http,https}
+      host: ${URL_VALIDATION_VALID_HOST:}
+      port: ${URL_VALIDATION_VALID_PORT:}
 
 oauth:
   serviceUrl: ${OAUTH_SERVICE_URL:http://localhost:8080}
@@ -129,37 +164,6 @@ notification:
   sendEmailEndpointTemplate: "${notification.serviceUrl}/notifications/emails/{{TEMPLATE_NAME}}/send"
   successEmailTemplateName: ${REPORT_SUCCESS_EMAIL_NAME:REPORT_REQUEST_SUCCESS}
   failureEmailTemplateName: ${REPORT_FAILURE_EMAIL_NAME:REPORT_REQUEST_FAILURE}
-
-info:
-  app:
-    name: ${APP_NAME:Report service API}
-    description: ${APP_DESCRIPTION:Provides reporting and management information data}
-    version: ${APP_VERSION:lpg-report-service-0.0.1-SNAPSHOT}
-    mvnw.version: ${MVN_WRAPPER_VERSION:Apache Maven 3.10.2}
-    spring-boot.version: ${SPRING_BOOT_VERSION:Spring Boot 4.2.0}
-
-management:
-  info:
-    java:
-      enabled: ${ACTUATOR_MANAGEMENT_INFO_JAVA_ENABLED:false}
-    env:
-      enabled: ${ACTUATOR_MANAGEMENT_INFO_ENV_ENABLED:false}
-  endpoints:
-    # Enable actuator endpoints: none, read-only, unrestricted
-    access:
-      default: ${ACTUATOR_MANAGEMENT_ENDPOINTS_ENABLED:none}
-    web:
-      base-path: ${ACTUATOR_MANAGEMENT_ENDPOINTS_WEB_BASE_PATH:/manage}
-      # Expose health and info endpoints only. To expose all the Actuator endpoints put *
-      exposure:
-        include: ${ACTUATOR_MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDED:health,info}
-  endpoint:
-    info:
-      access: read-only
-    health:
-      access: read-only
-      # Show Health details: never, always, when-authorized
-      show-details: ${ACTUATOR_MANAGEMENT_ENDPOINT_HEALTH_SHOW_DETAILS:never}
 ---
 
 spring:
