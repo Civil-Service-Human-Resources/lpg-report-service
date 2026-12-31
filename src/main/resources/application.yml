@@ -56,17 +56,6 @@ spring:
       storage:
         blob:
           connection-string: "${BLOB_STORAGE_CONNECTION_STRING:DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://localhost:10000/devstoreaccount1;}"
-  data:
-    redis:
-      host: ${REDIS_HOST:localhost}
-      port: ${REDIS_PORT:6379}
-      password: ${REDIS_PASSWORD:ChangeMe}
-  cache:
-    redis:
-      cache-null-values: false
-      key-prefix: ${REDIS_KEY_PREFIX:report_service_}
-      use-key-prefix: ${REDIS_USE_KEY_PREFIX:true}
-      time-to-live: ${REDIS_CACHE_DEFAULT_TTL:3600000}
 server:
   port: ${WEBSITES_PORT:9004}
   servlet.application-display-name: ${info.app.name}
