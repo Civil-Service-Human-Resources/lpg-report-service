@@ -1,8 +1,6 @@
 package uk.gov.cshr.report.service;
 
-import com.google.common.collect.ImmutableMap;
 import org.apache.commons.collections4.map.HashedMap;
-import org.bouncycastle.math.raw.Mod;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import uk.gov.cshr.report.client.learningCatalogue.ILearningCatalogueClient;

@@ -12,7 +12,7 @@ import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 import uk.gov.cshr.report.config.jwt.CustomJWTConverter;
 
 import javax.crypto.SecretKey;
@@ -26,11 +26,14 @@ public class SecurityConfig {
     @Value("${oauth.jwtKey}")
     private String jwtKey;
 
+    @Value("${management.endpoints.web.base-path}")
+    private String actuatorBasePath;
+
     @Bean
     @Order(1)
-    public SecurityFilterChain permittedChain(HttpSecurity httpSecurity) throws Exception {
+    public SecurityFilterChain permittedChain(HttpSecurity httpSecurity) {
         log.info("Building base filter chain");
-        return httpSecurity.securityMatcher("/health")
+        return httpSecurity.securityMatcher(actuatorBasePath + "/**")
                 .cors(AbstractHttpConfigurer::disable)
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(httpSecuritySessionManagementConfigurer -> httpSecuritySessionManagementConfigurer.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -40,7 +43,7 @@ public class SecurityConfig {
 
     @Bean
     @Order(2)
-    public SecurityFilterChain basicAuthChain(HttpSecurity httpSecurity) throws Exception {
+    public SecurityFilterChain basicAuthChain(HttpSecurity httpSecurity) {
         log.info("Building basic auth filter chain");
         return httpSecurity.securityMatcher("/swagger-ui/**", "/v3/api-docs/**")
                 .cors(AbstractHttpConfigurer::disable)
@@ -53,7 +56,7 @@ public class SecurityConfig {
 
     @Bean
     @Order(3)
-    public SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception {
+    public SecurityFilterChain filterChain(HttpSecurity httpSecurity) {
         return httpSecurity.securityMatcher("/bookings/**", "/course-completions/**",
                         "/learner-record/**", "/modules/**", "/api/**", "/registered-learners/**")
                 .cors(AbstractHttpConfigurer::disable)
@@ -71,8 +74,8 @@ public class SecurityConfig {
     }
 
     @Bean
-    public RestTemplate restTemplate() {
-        return new RestTemplate();
+    public RestClient restClient() {
+        return RestClient.create();
     }
 
     @Bean

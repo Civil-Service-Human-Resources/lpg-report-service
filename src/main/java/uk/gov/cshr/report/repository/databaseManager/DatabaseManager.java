@@ -29,7 +29,7 @@ public class DatabaseManager {
                     .toList());
         }};
         statements.forEach(statement -> {
-            log.info(String.format("Executing SQL: '%s'", statement));
+            log.info("Executing SQL: '{}'", statement);
             pgConnection.execute(statement);
         });
     }

@@ -1,8 +1,8 @@
 package uk.gov.cshr.report.service.messaging;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import uk.gov.cshr.report.service.messaging.model.IMessageMetadata;
@@ -20,10 +20,10 @@ public class MessageConverter {
 
     public <T extends IMessageMetadata> Message<T> convert(String message, TypeReference<Message<T>> typeReference){
         try {
-            log.debug(String.format("Message received: '%s'", message));
+            log.debug("Message received: '{}'", message);
             return objectMapper.readValue(message, typeReference);
-        } catch (JsonProcessingException e) {
-            log.error(String.format("Error converting message to object: %s", e));
+        } catch (JacksonException e) {
+            log.error("Error converting message to object: {}", e.toString());
             throw new RuntimeException(e);
         }
     }

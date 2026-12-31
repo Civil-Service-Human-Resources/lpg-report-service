@@ -1,12 +1,14 @@
 package uk.gov.cshr.report.validation.validUrl;
 
+import jakarta.annotation.Nullable;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import javax.annotation.Nullable;
 import java.net.MalformedURLException;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.util.List;
 
 @Component
@@ -27,17 +29,17 @@ public class CustomUrlValidator implements ConstraintValidator<CustomUrl, CharSe
 
     @Override
     public boolean isValid(CharSequence value, ConstraintValidatorContext context) {
-        if (value != null && value.length() != 0) {
+        if (value != null && !value.isEmpty()) {
             java.net.URL url;
             try {
-                url = new java.net.URL(value.toString());
-            } catch (MalformedURLException e) {
+                url = new URI(value.toString()).toURL();
+            } catch (MalformedURLException | URISyntaxException | IllegalArgumentException e) {
                 return false;
             }
 
-            if (protocols.stream().noneMatch(p -> p.length() > 0 && url.getProtocol().equals(p))) {
+            if (protocols.stream().noneMatch(p -> !p.isEmpty() && url.getProtocol().equals(p))) {
                 return false;
-            } else if (this.host != null && this.host.length() > 0 && !url.getHost().equals(this.host)) {
+            } else if (this.host != null && !this.host.isEmpty() && !url.getHost().equals(this.host)) {
                 return false;
             } else {
                 return this.port == null || url.getPort() == this.port;

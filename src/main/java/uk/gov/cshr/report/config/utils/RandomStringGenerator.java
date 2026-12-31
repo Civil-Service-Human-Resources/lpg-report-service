@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 public class RandomStringGenerator {
 
     public String generateRandomString(int length) {
-        return RandomStringUtils.randomAlphanumeric(length);
+        return RandomStringUtils.secure().nextAlphanumeric(length);
     }
 
 }

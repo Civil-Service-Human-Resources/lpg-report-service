@@ -11,7 +11,7 @@ public class IdentityServiceStubService {
 
     public void getClientToken() {
         stubFor(
-                WireMock.post(urlPathEqualTo("/identity/oauth/token"))
+                WireMock.post(urlPathEqualTo("/identity/oauth2/token"))
                         .willReturn(aResponse()
                                 .withHeader("Content-Type", "application/json")
                                 .withBody("""

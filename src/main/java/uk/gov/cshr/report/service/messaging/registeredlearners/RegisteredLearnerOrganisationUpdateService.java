@@ -1,6 +1,6 @@
 package uk.gov.cshr.report.service.messaging.registeredlearners;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -38,7 +38,7 @@ public class RegisteredLearnerOrganisationUpdateService extends
         log.debug("processConvertedMessage: message: {}", message);
         List<RegisteredLearnerOrganisationUpdate> data = message.getMetadata().getData();
         log.debug("processConvertedMessage: data: {}", data);
-        if(data != null && data.size() > 0) {
+        if(data != null && !data.isEmpty()) {
             LocalDateTime timestamp = message.getMessageTimestamp();
             log.info("processConvertedMessage: Updating learner's organisations for registeredLearnersOrganisation: {}, updatedTimestamp: {}",
                     data, timestamp);

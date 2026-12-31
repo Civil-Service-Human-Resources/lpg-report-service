@@ -25,7 +25,9 @@ public class CustomBasicAuthenticationProvider implements AuthenticationProvider
     public Authentication authenticate(Authentication authentication)
             throws AuthenticationException {
         String username = authentication.getName();
-        String password = authentication.getCredentials().toString();
+        Object credentials = authentication.getCredentials();
+        assert credentials != null;
+        String password = credentials.toString();
         if (validUsername.equalsIgnoreCase(username) && validPassword.equals(password)) {
             log.debug("Basic authenticate successful for user: {}", username);
             return new UsernamePasswordAuthenticationToken(username, null, new ArrayList<>());

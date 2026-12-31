@@ -1,8 +1,7 @@
 package uk.gov.cshr.report.config;
 
-import org.springframework.boot.web.client.RestTemplateBuilder;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 import uk.gov.cshr.report.client.HttpClient;
 import uk.gov.cshr.report.client.IHttpClient;
 import uk.gov.cshr.report.service.auth.RestTemplateOAuthInterceptor;
@@ -11,19 +10,19 @@ import uk.gov.cshr.report.service.auth.RestTemplateOAuthInterceptor;
 public class OAuthClientFactory {
 
     private final RestTemplateOAuthInterceptor restTemplateOAuthInterceptor;
-    private final RestTemplateBuilder restTemplateBuilder;
+    private final RestClient.Builder restClientBuilder;
 
-    public OAuthClientFactory(RestTemplateOAuthInterceptor restTemplateOAuthInterceptor, RestTemplateBuilder restTemplateBuilder) {
+    public OAuthClientFactory(RestTemplateOAuthInterceptor restTemplateOAuthInterceptor, RestClient.Builder restClientBuilder) {
         this.restTemplateOAuthInterceptor = restTemplateOAuthInterceptor;
-        this.restTemplateBuilder = restTemplateBuilder;
+        this.restClientBuilder = restClientBuilder;
     }
 
-    IHttpClient build(String baseUrl){
-        RestTemplate restTemplate = restTemplateBuilder
-                .rootUri(baseUrl)
-                .additionalInterceptors(restTemplateOAuthInterceptor)
+    public IHttpClient build(String baseUrl){
+        RestClient restClient = restClientBuilder.clone()
+                .baseUrl(baseUrl)
+                .requestInterceptor(restTemplateOAuthInterceptor)
                 .build();
 
-        return new HttpClient(restTemplate);
+        return new HttpClient(restClient);
     }
 }

@@ -1,6 +1,5 @@
 package uk.gov.cshr.report.client.learningCatalogue;
 
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.RequestEntity;
@@ -16,10 +15,9 @@ import java.util.Map;
 
 import static uk.gov.cshr.report.service.util.HttpUtils.batchList;
 
-@Slf4j
 @Component
 public class LearningCatalogueClient implements ILearningCatalogueClient{
-    private IHttpClient httpClient;
+    private final IHttpClient httpClient;
 
     @Value("${learningCatalogue.eventsUrl}")
     private String learningCatalogueEventsUrl;
@@ -33,7 +31,7 @@ public class LearningCatalogueClient implements ILearningCatalogueClient{
     @Value("${learningCatalogue.modulesUrl}")
     private String learningCatalogueReportingModulesUrl;
 
-    private ParameterizedTypeReferenceFactory parameterizedTypeReferenceFactory;
+    private final ParameterizedTypeReferenceFactory parameterizedTypeReferenceFactory;
 
     public LearningCatalogueClient(@Qualifier("learningCatalogueHttpClient") IHttpClient httpClient, ParameterizedTypeReferenceFactory parameterizedTypeReferenceFactory){
         this.httpClient = httpClient;

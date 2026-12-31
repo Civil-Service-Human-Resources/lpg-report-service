@@ -2,6 +2,7 @@ package uk.gov.cshr.report.config.partitionManager;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.jspecify.annotations.NonNull;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.scheduling.annotation.SchedulingConfigurer;
 import org.springframework.scheduling.config.ScheduledTaskRegistrar;
@@ -21,7 +22,7 @@ public class PartitionManagerConfiguration implements SchedulingConfigurer {
     private final PartitionManager partitionManager;
 
     @Override
-    public void configureTasks(ScheduledTaskRegistrar taskRegistrar) {
+    public void configureTasks(@NonNull ScheduledTaskRegistrar taskRegistrar) {
         List<PartitionManagerProperties> partitionManagerPropertiesList = appConfig.getPartitionManager();
         partitionManagerPropertiesList.forEach(partitionManagerProperties -> {
             String name = partitionManagerProperties.getName();

@@ -1,6 +1,6 @@
 package uk.gov.cshr.report.service.messaging.registeredlearners;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -37,7 +37,7 @@ public class RegisteredLearnerOrganisationDeleteService extends
         log.debug("processConvertedMessage: message: {}", message);
         RegisteredLearnerOrganisationDelete data = message.getMetadata().getData();
         log.debug("processConvertedMessage: data: {}", data);
-        if(data != null && data.getOrganisationIds() != null && data.getOrganisationIds().size() != 0) {
+        if(data != null && data.getOrganisationIds() != null && !data.getOrganisationIds().isEmpty()) {
             LocalDateTime dateTime = message.getMessageTimestamp();
             log.info("processConvertedMessage: Deleting learner's organisation for registeredLearnersOrganisation: {}, updatedTimestamp: {}",
                     data, dateTime);

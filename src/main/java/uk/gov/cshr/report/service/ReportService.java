@@ -61,7 +61,7 @@ public class ReportService {
         //1. Get Map of CivilServants.
         Map<String, CivilServant> civilServantMap = civilServantRegistryService.getCivilServantMap();
 
-        if(civilServantMap.keySet().size() > 0) {
+        if(!civilServantMap.isEmpty()) {
             List<ModuleRecord> moduleRecords = learnerRecordService.getModuleRecordsForLearners(from, to, new ArrayList<>(civilServantMap.keySet()));
             List<String> learnerIds = moduleRecords.stream().map(ModuleRecord::getLearner).toList();
 
@@ -94,11 +94,11 @@ public class ReportService {
                 .filter(s -> !s.isEmpty())
                 .distinct()
                 .collect(Collectors.toList());
-        if (courseIdsList.size() > 0) {
+        if (!courseIdsList.isEmpty()) {
             List<ModuleRecord> moduleRecords = learnerRecordService.getModulesRecordsForCourseIds(from, to, courseIdsList);
             List<String> learnerIds = moduleRecords.stream().map(ModuleRecord::getLearner).toList();
 
-            if (moduleRecords.size() > 0) {
+            if (!moduleRecords.isEmpty()) {
                 Map<String, CivilServant> civilServantMap = civilServantRegistryService.getCivilServantMapForLearnerIds(learnerIds, null);
                 Map<String, Identity> identitiesMap = identitiesService.getIdentitiesFromUids(learnerIds);
 

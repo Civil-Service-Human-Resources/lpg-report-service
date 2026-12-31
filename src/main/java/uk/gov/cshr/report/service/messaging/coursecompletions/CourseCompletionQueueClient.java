@@ -1,6 +1,5 @@
 package uk.gov.cshr.report.service.messaging.coursecompletions;
 
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.jms.annotation.JmsListener;
 import org.springframework.stereotype.Service;
 import uk.gov.cshr.report.domain.CourseCompletionEvent;
@@ -8,7 +7,6 @@ import uk.gov.cshr.report.repository.CourseCompletionEventRepository;
 import uk.gov.cshr.report.service.messaging.IMessageProcessor;
 
 @Service
-@Slf4j
 public class CourseCompletionQueueClient implements IMessageProcessor {
 
     private final CourseCompletionEventRepository repository;

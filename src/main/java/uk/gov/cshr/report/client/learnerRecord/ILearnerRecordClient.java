@@ -8,11 +8,11 @@ import java.time.LocalDate;
 import java.util.List;
 
 public interface ILearnerRecordClient {
-    public List<Booking> getBookings(LocalDate from, LocalDate to);
+    List<Booking> getBookings(LocalDate from, LocalDate to);
 
-    public List<LearnerRecordEvent> getLearnerRecordEvents();
+    List<LearnerRecordEvent> getLearnerRecordEvents();
 
-    public List<ModuleRecord> getModuleRecordsForDateRangeAndLearnerIds(LocalDate from, LocalDate to, List<String> learnerIds);
+    List<ModuleRecord> getModuleRecordsForDateRangeAndLearnerIds(LocalDate from, LocalDate to, List<String> learnerIds);
 
-    public List<ModuleRecord> getModuleRecordsForCourseIds(LocalDate from, LocalDate to, List<String> courseIds);
+    List<ModuleRecord> getModuleRecordsForCourseIds(LocalDate from, LocalDate to, List<String> courseIds);
 }

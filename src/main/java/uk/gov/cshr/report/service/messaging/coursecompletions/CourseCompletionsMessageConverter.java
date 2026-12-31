@@ -1,6 +1,6 @@
 package uk.gov.cshr.report.service.messaging.coursecompletions;
 
-import com.fasterxml.jackson.core.type.TypeReference;
+import tools.jackson.core.type.TypeReference;
 import org.springframework.stereotype.Component;
 import uk.gov.cshr.report.domain.CourseCompletionEvent;
 import uk.gov.cshr.report.service.messaging.MessageConverter;

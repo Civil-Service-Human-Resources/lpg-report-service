@@ -73,7 +73,7 @@ public abstract class ReportExportRepositoryService<T extends ReportableData, C 
             request.setCompletedTimestamp(utilService.getNow());
         }
         catch (Exception e) {
-            log.error(String.format("Error encountered processing request: %s", e));
+            log.error("Error encountered processing request: {}", e.toString());
             request.setStatus(ReportRequestStatus.FAILED);
             message = messageDtoFactory.getReportExportFailureEmail(request);
         }

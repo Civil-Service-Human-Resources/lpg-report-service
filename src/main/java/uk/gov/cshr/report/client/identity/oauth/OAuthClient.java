@@ -1,6 +1,5 @@
 package uk.gov.cshr.report.client.identity.oauth;
 
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.RequestEntity;
@@ -8,7 +7,6 @@ import org.springframework.stereotype.Component;
 import uk.gov.cshr.report.client.IHttpClient;
 import uk.gov.cshr.report.domain.identity.OAuthToken;
 
-@Slf4j
 @Component
 public class OAuthClient implements IOAuthClient {
     private final IHttpClient client;

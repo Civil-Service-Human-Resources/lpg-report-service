@@ -27,4 +27,17 @@ class CustomUrlValidatorTest {
         customUrlValidator = new CustomUrlValidator(List.of("https"), null, null);
         assertFalse(customUrlValidator.isValid("http://test.com", mock(ConstraintValidatorContext.class)));
     }
+
+    @Test
+    void validatesSyntaxHostAndPort() {
+        customUrlValidator = new CustomUrlValidator(List.of("https"), "test.com", 8443);
+        assertTrue(customUrlValidator.isValid(null, null));
+        assertTrue(customUrlValidator.isValid("", null));
+        assertTrue(customUrlValidator.isValid("https://test.com:8443/path?q=1", null));
+        assertFalse(customUrlValidator.isValid("https://test.com:8443/bad path", null));
+        assertFalse(customUrlValidator.isValid("/relative", null));
+        assertFalse(customUrlValidator.isValid("https://other.com:8443", null));
+        assertFalse(customUrlValidator.isValid("https://test.com", null));
+        assertFalse(customUrlValidator.isValid("unknown://test.com:8443", null));
+    }
 }

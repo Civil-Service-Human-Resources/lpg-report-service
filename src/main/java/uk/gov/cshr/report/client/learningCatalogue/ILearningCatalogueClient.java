@@ -7,9 +7,9 @@ import java.util.List;
 import java.util.Map;
 
 public interface ILearningCatalogueClient {
-    public Map<String, Event> getEvents();
+    Map<String, Event> getEvents();
 
-    public Map<String, Module> getModulesForCourseIds(List<String> courseIds);
+    Map<String, Module> getModulesForCourseIds(List<String> courseIds);
 
-    public Map<String, Module> getReportingModules();
+    Map<String, Module> getReportingModules();
 }

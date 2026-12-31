@@ -1,6 +1,5 @@
 package uk.gov.cshr.report.service;
 
-import com.google.common.collect.ImmutableMap;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Component;
 import uk.gov.cshr.report.domain.identity.Identity;
@@ -21,12 +20,12 @@ public class ParameterizedTypeReferenceFactory {
      * See https://stackoverflow.com/questions/21987295/using-spring-resttemplate-in-generic-method-with-generic-parameter
      */
 
-    private final Map<String, ParameterizedTypeReference> listParameterizedTypeReferenceMap = ImmutableMap.of(
+    private final Map<String, ParameterizedTypeReference> listParameterizedTypeReferenceMap = Map.of(
             "uk.gov.cshr.report.domain.learnerrecord.Booking", new ParameterizedTypeReference<List<Booking>>() {},
             "uk.gov.cshr.report.domain.learnerrecord.ModuleRecord", new ParameterizedTypeReference<List<ModuleRecord>>() {}
     );
 
-    private final Map<String, ParameterizedTypeReference> mapParameterizedTypeReferenceMap = ImmutableMap.of(
+    private final Map<String, ParameterizedTypeReference> mapParameterizedTypeReferenceMap = Map.of(
             "uk.gov.cshr.report.domain.catalogue.Event", new ParameterizedTypeReference<Map<String, Event>>() {},
             "uk.gov.cshr.report.domain.catalogue.Module", new ParameterizedTypeReference<Map<String, Module>>() {},
             "uk.gov.cshr.report.domain.registry.CivilServant",

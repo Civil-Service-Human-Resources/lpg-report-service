@@ -10,9 +10,19 @@
               <entry key="ACTIVEMQ_PASSWORD" value="ChangeMe" />
               <entry key="ACTIVEMQ_URL" value="tcp://localhost:61616" />
               <entry key="ACTIVEMQ_USERNAME" value="ChangeMe" />
+              <entry key="ACTUATOR_MANAGEMENT_ENDPOINT_HEALTH_SHOW_DETAILS" value="never" />
+              <entry key="ACTUATOR_MANAGEMENT_ENDPOINTS_ENABLED" value="none" />
+              <entry key="ACTUATOR_MANAGEMENT_ENDPOINTS_WEB_BASE_PATH" value="/manage" />
+              <entry key="ACTUATOR_MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDED" value="health,info" />
+              <entry key="ACTUATOR_MANAGEMENT_INFO_ENV_ENABLED" value="false" />
+              <entry key="ACTUATOR_MANAGEMENT_INFO_JAVA_ENABLED" value="false" />
               <entry key="BLOB_STORAGE_CONNECTION_STRING" value="ChangeMe" />
               <entry key="CLIENT_ID" value="ChangeMe" />
               <entry key="CLIENT_SECRET" value="ChangeMe" />
+              <entry key="COURSE_COMPLETIONS_PARTITION_CRON_SCHEDULE" value="0 0 0 * * *" />
+              <entry key="COURSE_COMPLETIONS_PARTITION_ENABLED" value="true" />
+              <entry key="COURSE_COMPLETIONS_PARTITION_LOOKAHEAD_DAYS" value="7" />
+              <entry key="COURSE_COMPLETIONS_PARTITION_RUN_ON_STARTUP" value="true" />
               <entry key="COURSE_COMPLETION_REPORTS_BLOB_CONTAINER" value="coursecompletionrequests" />
               <entry key="COURSE_COMPLETION_REPORTS_DEFAULT_TEMP_DIR" value="temp-courseCompletionsJob" />
               <entry key="DATABASE_HOST" value="jdbc:postgresql://localhost:5432" />
@@ -21,23 +31,30 @@
               <entry key="DATASOURCE_PASSWORD" value="ChangeMe" />
               <entry key="DATASOURCE_USERNAME" value="ChangeMe" />
               <entry key="JMS_USE_SERVICEBUS" value="false" />
+              <entry key="IDENTITIES_MAX_BATCH_SIZE" value="50" />
               <entry key="JWT_KEY" value="ChangeMe" />
               <entry key="LEARNER_RECORD_URL" value="http://localhost:9000" />
+              <entry key="LEARNING_CATALOGUE_BATCH_SIZE" value="50" />
               <entry key="LEARNING_CATALOGUE_SERVICE_URL" value="http://localhost:9001" />
-              <entry key="OAUTH_CHECK_TOKEN_ENDPOINT" value="/oauth2/introspect" />
+              <entry key="NOTIFICATION_SERVICE_URL" value="http://localhost:9006" />
               <entry key="OAUTH_SERVICE_URL" value="http://localhost:9005" />
-              <entry key="OAUTH_TOKEN_ENDPOINT" value="/oauth2/token" />
               <entry key="REDIS_HOST" value="localhost" />
+              <entry key="REDIS_KEY_PREFIX" value="local_report_service_" />
               <entry key="REDIS_PASSWORD" value="ChangeMe" />
               <entry key="REDIS_PORT" value="6379" />
+              <entry key="REDIS_USE_KEY_PREFIX" value="true" />
               <entry key="REGISTERED_LEARNERS_REPORTS_BLOB_CONTAINER" value="registeredlearnerrequests" />
               <entry key="REGISTERED_LEARNERS_REPORTS_DEFAULT_TEMP_DIR" value="temp-registeredLearnerJob" />
+              <entry key="REGISTRY_SERVICE_MAX_UIDS_SIZE" value="15" />
               <entry key="REGISTRY_SERVICE_URL" value="http://localhost:9002" />
               <entry key="REPORT_SERVICE_BASIC_PASSWORD" value="ChangeMe" />
               <entry key="REPORT_SERVICE_BASIC_USERNAME" value="ChangeMe" />
               <entry key="ROOT_LOGGING_LEVEL" value="DEBUG" />
               <entry key="SERVICEBUS_CONNECTION_STRING" value="ChangeMe" />
-              <entry key="UK_GOV_CSHR_REPORT_LOGGING_LEVEL" value="DEBUG" />
+              <entry key="URL_VALIDATION_VALID_PROTOCOL" value="http,https" />
+              <entry key="URL_VALIDATION_VALID_HOST" value="ChangeMe" />
+              <entry key="URL_VALIDATION_VALID_PORT" value="ChangeMe" />
+              <entry key="WEBSITES_PORT" value="9004" />
             </map>
           </option>
           <option name="jreName" value="#USE_PROJECT_JDK" />

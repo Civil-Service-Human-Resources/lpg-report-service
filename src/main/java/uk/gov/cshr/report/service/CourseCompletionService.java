@@ -71,7 +71,7 @@ public class CourseCompletionService implements IReportRequestService<CourseComp
     }
 
     public int removeUserDetails(List<String> uids) {
-        log.info("Removing user details for UIDs: " + uids);
+        log.info("Removing user details for UIDs: {}", uids);
         return repository.removeUserDetails(uids);
     }
 

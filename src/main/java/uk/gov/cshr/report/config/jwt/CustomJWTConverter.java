@@ -1,6 +1,7 @@
 package uk.gov.cshr.report.config.jwt;
 
 import lombok.extern.slf4j.Slf4j;
+import org.jspecify.annotations.NonNull;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -19,7 +20,7 @@ public class CustomJWTConverter implements Converter<Jwt, Collection<GrantedAuth
     private static final String[] AUTH_CLAIMS = {"authorities", "scope", "scopes"};
 
     @Override
-    public Collection<GrantedAuthority> convert(Jwt jwt) {
+    public Collection<GrantedAuthority> convert(@NonNull Jwt jwt) {
         log.debug("Extracting authorities from JWT");
         Set<String> authoritiesSet = new HashSet<>();
         for (String authClaim : AUTH_CLAIMS) {
